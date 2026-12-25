@@ -111,7 +111,6 @@ namespace SixnetTest.Api.Areas.Console.Controllers.Sys
             var nowDate = DateTimeOffset.Now;
             var loginUserInfo = new LoginUserInfoDto()
             {
-                Sign = $"{user.AccountName}_{nowDate:yyyy~MM~dd~HH~mm~ss}_{(user.Super ? "sntsam" : "sntrur")}".MD5(),
                 UserName = user.AccountName,
                 DisplayName = user.PersonName,
                 Avatar = HttpClientHelper.GetFullPath(user.Avatar, FileObjectNames.UserAvatar),

@@ -18,8 +18,6 @@ namespace SixnetTest.Management
         SixnetDatabaseServer databaseServer;
         BackgroundWorker bgWorker;
         bool isWorking = false;
-        string licenseKey = "snt_app_lcs_ice$";
-        string licensePublicKey = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqLLb7h+gTyZ0YTlZ9zI17GGRoFdzVcRIa7y51dSvS6X2V7oIMZmzSiUquJD6sT0PhqGeoQpzNNHkBJundKbM02q6FIULXTo69vWiQ8qXYHl7IuKzi7mvkUr4CW3hWEklDx+gd6HFwWBqyEJYX8n80uF5r+Pfo93zndzjLGYFArXkKqLvB2t7lJoj6g/C/JCMGWlarjQz6xxLjEoF6r5dz7vU++m9AiaF3a28X5Z9imLpLxpXX18SjSlRVeO99ISFgKcPB/PXrwwXGM3IEwAFipo8kLCrx1bvnxkbwoC74GWSjdEV3Iet4tIaUZHdcCi3+P3BFM/I2tz7qF1jlYD+TwIDAQAB";
 
         public Main()
         {
@@ -37,7 +35,6 @@ namespace SixnetTest.Management
             bgWorker.RunWorkerAsync();
             LoadDataSources();
             LoadVersions();
-            LoadLicense();
         }
 
         #region Loading
@@ -319,130 +316,6 @@ namespace SixnetTest.Management
 
         #endregion
 
-        #region 认证证书
-
-        void LoadLicense()
-        {
-            //// 证书类型
-            //combox_license_type.Items.AddRange(SixnetLicenseType.Trial.GetEnumNameValues().Select(c => new ComboxItem()
-            //{
-            //    Name = SixnetLocalizer.GetString(c.Name),
-            //    Value = c.Value.ToString()
-            //}).ToArray());
-            //// 校验方式
-            //combox_license_validate_method.Items.AddRange(SixnetLicenseValidationMethod.Strict.GetEnumNameValues().Select(c => new ComboxItem()
-            //{
-            //    Name = SixnetLocalizer.GetString(c.Name),
-            //    Value = c.Value.ToString()
-            //}).ToArray());
-        }
-
-        private void btn_create_license_Click(object sender, EventArgs e)
-        {
-            string appName = txt_app_name.Text;
-            if (string.IsNullOrWhiteSpace(appName))
-            {
-                MessageBox.Show("请填写应用名称");
-                return;
-            }
-            var licenseTypeItem = combox_license_type.SelectedItem as ComboxItem;
-            if (licenseTypeItem == null)
-            {
-                MessageBox.Show("请选择证书类型");
-                return;
-            }
-            var licenseCheckMethodItem = combox_license_validate_method.SelectedItem as ComboxItem;
-            if (licenseTypeItem == null)
-            {
-                MessageBox.Show("请选择证书校验类型");
-                return;
-            }
-
-            var startDate = dtp_license_start_date.Value.Date;
-            var endDate = dtp_license_exp_date.Value.Date;
-            var warningDate = dtp_license_notice_date.Value.Date;
-            if (startDate > endDate)
-            {
-                MessageBox.Show("生效时间不能大于过期时间");
-                return;
-            }
-            if (warningDate > endDate)
-            {
-                MessageBox.Show("警告时间不能大于过期时间");
-                return;
-            }
-
-            var machineCodes = rtx_device_code.Lines?.Where(c => !string.IsNullOrWhiteSpace(c)).ToList();
-            if (machineCodes.IsNullOrEmpty())
-            {
-                MessageBox.Show("设备号不能为空");
-                return;
-            }
-
-            //var license = new SixnetLicenseInfo()
-            //{
-            //    StartDate = startDate,
-            //    EndDate = endDate,
-            //    NoticeDate = warningDate,
-            //    ApplicationName = appName,
-            //    MachineCodes = new HashSet<string>(machineCodes),
-            //    Type = Enum.Parse<SixnetLicenseType>(licenseTypeItem?.Value ?? ""),
-            //    ValidationMethod = Enum.Parse<SixnetLicenseValidationMethod>(licenseCheckMethodItem?.Value ?? "")
-            //};
-            //var licenseCode = $"{SixnetRSAHelper.Encrypt(DateTimeOffset.Now.Ticks.ToString(), licensePublicKey)}" +
-            //    $"${SixnetRSAHelper.Encrypt(licenseKey, licensePublicKey)}" +
-            //    $"${SixnetAesHelper.Encrypt(JsonSerializer.Serialize(license), licenseKey)}";
-            //rtxt_license.Text = licenseCode;
-        }
-
-        private void btn_resolve_license_code_Click(object sender, EventArgs e)
-        {
-            var licenseCode = rtxt_license.Text;
-            if (string.IsNullOrWhiteSpace(licenseCode))
-            {
-                MessageBox.Show("请输入授权码");
-                return;
-            }
-            try
-            {
-                //var license = SixnetLicenseInfo.Parse<SixnetLicenseInfo>(licenseCode);
-                //if (license != null)
-                //{
-                //    txt_app_name.Text = license.ApplicationName;
-                //    dtp_license_start_date.Value = license.StartDate.Value.DateTime;
-                //    dtp_license_exp_date.Value = license.EndDate.Value.DateTime;
-                //    dtp_license_notice_date.Value = license.NoticeDate.Value.DateTime;
-                //    rtx_device_code.Text = string.Join(Environment.NewLine, license.MachineCodes ?? new HashSet<string>());
-                //    foreach (var typeItem in combox_license_type.Items)
-                //    {
-                //        if (typeItem is ComboxItem comboxItem)
-                //        {
-                //            if (comboxItem.Value == ((int)license.Type).ToString())
-                //            {
-                //                combox_license_type.SelectedItem = typeItem;
-                //            }
-                //        }
-                //    }
-                //    foreach (var validateMethodItem in combox_license_validate_method.Items)
-                //    {
-                //        if (validateMethodItem is ComboxItem comboxItem)
-                //        {
-                //            if (comboxItem.Value == ((int)license.ValidationMethod).ToString())
-                //            {
-                //                combox_license_validate_method.SelectedItem = validateMethodItem;
-                //            }
-                //        }
-                //    }
-                //}
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
-        }
-
-        #endregion
-
         private void combox_versions_SelectedIndexChanged(object sender, EventArgs e)
         {
             targetVersion = null;
@@ -536,16 +409,6 @@ namespace SixnetTest.Management
             {
                 LoadDataSources();
             }
-        }
-
-        private void btn_create_rsa_key_Click(object sender, EventArgs e)
-        {
-            using var rsa = RSA.Create(2048);
-            var privateKeyBytes = rsa.ExportPkcs8PrivateKey();
-            var privateKeyBase64 = Convert.ToBase64String(privateKeyBytes);
-            var publicKeyBytes = rsa.ExportSubjectPublicKeyInfo();
-            var publicKeyBase64 = Convert.ToBase64String(publicKeyBytes);
-            MessageReporter.ReportInfo($"公钥:{Environment.NewLine}{publicKeyBase64}{Environment.NewLine}私钥:{Environment.NewLine}{privateKeyBase64}");
         }
 
         private async void dgv_history_records_CellContentClick(object sender, DataGridViewCellEventArgs e)

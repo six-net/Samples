@@ -25,7 +25,7 @@ namespace SixnetTest.Management
             var databaseTypes = SixnetDatabaseType.Oracle.GetEnumNameValues()
                 .Select(c => new ComboxItem()
                 {
-                    Name = c.Name,
+                    Name = c.Name.Localize(),
                     Value = c.Value.ToString()
                 })
                 .ToList();

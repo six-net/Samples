@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Sixnet.Serialization.Json;
 
 namespace SixnetTest.Management.Configuration
 {
@@ -13,6 +14,7 @@ namespace SixnetTest.Management.Configuration
     /// </summary>
     public class ComboxItem
     {
+        [SixnetLocalString]
         public string Name { get; set; }
 
         public string Value { get; set; }

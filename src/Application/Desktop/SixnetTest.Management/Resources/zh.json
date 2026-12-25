@@ -1,0 +1,10 @@
+{
+  "sixnet_database_type_sql_server": "SQL Server",
+  "sixnet_database_type_my_sql": "MySQL",
+  "sixnet_database_type_oracle": "Oracle",
+  "sixnet_database_type_sq_lite": "SQLite",
+  "sixnet_database_type_postgre_sql": "PostgreSQL",
+  "sixnet_database_type_da_meng": "达梦",
+  "sixnet_database_type_kingbase": "人大金仓",
+  "sixnet_database_type_others": "其它"
+}

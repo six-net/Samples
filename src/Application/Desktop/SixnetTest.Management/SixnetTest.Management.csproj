@@ -19,8 +19,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Update="Resources\zh-Hans\License.json">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		<None Update="Resources\zh.json">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
 		<None Update="Versions\V1.0.0\Resources\Localization\zh\Common.json">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>

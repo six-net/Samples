@@ -1,17 +1,10 @@
-﻿using System.Linq.Expressions;
-using System.Resources;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 using Sixnet;
-using Sixnet.DependencyInjection;
 using Sixnet.Development.Data.Database;
 using Sixnet.Development.Entity;
 using Sixnet.Development.Repository;
 using Sixnet.Exceptions;
-using Sixnet.Expressions.Linq;
 using Sixnet.Web.Mvc.Controllers;
-using SixnetTest.Enumerations;
-using SixnetTest.Module.Domain.Sys.PermissionActions;
-using SixnetTest.Module.Domain.Sys.Service.PermissionActions.Command;
 using SixnetTest.Module.Entities.Sys;
 using SixnetTest.Module.Enumerations.Sys;
 
@@ -28,133 +21,6 @@ namespace SixnetTest.Management.Versions
         protected override Task ExecuteRollbackAsync()
         {
             return Task.CompletedTask;
-        }
-
-        /// <summary>
-        /// 给权限分配授权操作
-        /// </summary>
-        /// <typeparam name="TController"></typeparam>
-        /// <param name="permissionCode"></param>
-        /// <param name="memberExpression"></param>
-        /// <returns></returns>
-        protected async Task AssignActionForPermissionAsync<TController>(string permissionCode, Func<List<string>> actionConfigure)
-        {
-            var actions = actionConfigure?.Invoke();
-            if (!actions.IsNullOrEmpty())
-            {
-                var actionFullCodes = actions.Select(c => $"{typeof(TController).FullName}.{c}");
-                await AssignActionForPermissionAsync(permissionCode, actionFullCodes.ToArray());
-            }
-        }
-
-        /// <summary>
-        /// 给权限分配授权操作
-        /// </summary>
-        /// <typeparam name="TController"></typeparam>
-        /// <param name="permissionId"></param>
-        /// <param name="memberExpression"></param>
-        /// <returns></returns>
-        protected async Task AssignActionForPermissionAsync<TController>(long permissionId, Func<TController, List<string>> actionConfigure)
-        {
-            var actions = actionConfigure?.Invoke(default);
-            if (!actions.IsNullOrEmpty())
-            {
-                var actionFullCodes = actions.Select(c => $"{typeof(TController).FullName}.{c}");
-                await AssignActionForPermissionAsync(permissionId, actionFullCodes.ToArray());
-            }
-        }
-
-        /// <summary>
-        /// 给权限分配授权操作
-        /// </summary>
-        /// <param name="permissionCode"></param>
-        /// <param name="actionFullCodes"></param>
-        protected async Task AssignActionForPermissionAsync(string permissionCode, params string[] actionFullCodes)
-        {
-            if (string.IsNullOrWhiteSpace(permissionCode) || actionFullCodes.IsNullOrEmpty())
-            {
-                return;
-            }
-            // permission
-            var permission = await GetAsync<Permission>(p => p.Code == permissionCode);
-            SixnetThrower.ThrowAppExceptionIf(permission == null, "未找到权限信息");
-
-            await AssignActionForPermissionAsync(permission.Id, actionFullCodes);
-        }
-
-        /// <summary>
-        /// 给权限分配授权操作
-        /// </summary>
-        /// <param name="permissionCode"></param>
-        /// <param name="actionFullCodes"></param>
-        protected async Task AssignActionForPermissionAsync(long permissionId, params string[] actionFullCodes)
-        {
-            if (permissionId < 1 || actionFullCodes.IsNullOrEmpty())
-            {
-                return;
-            }
-
-            // actions
-            var authActions = await GetListAsync<AuthAction>(c => actionFullCodes.Contains(c.FullCode));
-            if (authActions.IsNullOrEmpty())
-            {
-                return;
-            }
-
-            var permissionActionService = SixnetApp.GetInstance<IPermissionActionCommandService>();
-            await permissionActionService.AssignAsync(new AssignActionForPermissionParameter()
-            {
-                ChangeMethod = RelationDataChangeMethod.Increment,
-                AuthActionIds = authActions.Select(c => c.Id).ToList(),
-                PermissionId = permissionId
-            });
-        }
-
-        /// <summary>
-        /// 给权限分配授权操作
-        /// </summary>
-        /// <typeparam name="TController"></typeparam>
-        /// <param name="permissionCode"></param>
-        /// <param name="memberExpression"></param>
-        /// <returns></returns>
-        protected async Task UnassignActionForPermissionAsync<TController>(string permissionCode, Expression<Func<TController, object>> memberExpression)
-        {
-            var memberFields = SixnetExpressionHelper.GetDataFields(memberExpression);
-            if (!memberFields.IsNullOrEmpty())
-            {
-                var actionFullCodes = memberFields.Select(c => $"{typeof(TController).FullName}.{c.PropertyName}");
-                await UnassignActionForPermissionAsync(permissionCode, actionFullCodes.ToArray());
-            }
-        }
-
-        /// <summary>
-        /// 解除权限分配的授权操作
-        /// </summary>
-        /// <param name="permissionCode"></param>
-        /// <param name="actionFullCodes"></param>
-        protected async Task UnassignActionForPermissionAsync(string permissionCode, params string[] actionFullCodes)
-        {
-            if (string.IsNullOrWhiteSpace(permissionCode) || actionFullCodes.IsNullOrEmpty())
-            {
-                return;
-            }
-            // permission
-            var permission = await GetAsync<Permission>(p => p.Code == permissionCode);
-            SixnetThrower.ThrowAppExceptionIf(permission == null, "未找到权限信息");
-
-            // actions
-            var authActions = await GetListAsync<AuthAction>(c => actionFullCodes.Contains(c.FullCode));
-            if (authActions.IsNullOrEmpty())
-            {
-                return;
-            }
-
-            var permissionActionService = SixnetApp.GetInstance<IPermissionActionCommandService>();
-            await permissionActionService.UnassignAsync(authActions.Select(c => new PermissionAction()
-            {
-                PermissionId = permission.Id,
-                AuthActionId = c.Id
-            }));
         }
 
         /// <summary>
@@ -225,85 +91,6 @@ namespace SixnetTest.Management.Versions
             SixnetThrower.ThrowAppExceptionIf(parentGroup == null, $"没找到权限分组:{permissionGroupCode}");
 
             return await AddPermissionAsync(permissionCode, permissionName, parentGroup.Id, status).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// 添加菜单
-        /// </summary>
-        /// <returns></returns>
-        protected async Task<Menu> AddMenuAsync(Action<Menu> configure, string permissionCode = "", string parentMenuName = "")
-        {
-            long? parentMenuId = null;
-            if (!string.IsNullOrWhiteSpace(parentMenuName))
-            {
-                var parentMenu = await GetAsync<Menu>(c => c.Name == parentMenuName);
-                SixnetThrower.ThrowAppExceptionIf(parentMenu == null, $"未找到菜单:{parentMenuName}");
-                parentMenuId = parentMenu.Id;
-            }
-            long? permissionId = null;
-            if (!string.IsNullOrWhiteSpace(permissionCode))
-            {
-                var permission = await GetAsync<Permission>(p => p.Code == permissionCode);
-                SixnetThrower.ThrowAppExceptionIf(permission == null, $"未找到权限:{permissionCode}");
-                permissionId = permission.Id;
-            }
-
-            var menu = GetEntityInstance<Menu>(m =>
-            {
-                m.ParentMenuId = parentMenuId;
-                m.PermissionId = permissionId;
-                configure?.Invoke(m);
-            });
-
-            return await InsertWhenNotExistAsync(m => m.Name == menu.Name, menu).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// 添加授权操作
-        /// </summary>
-        /// <typeparam name="TController"></typeparam>
-        /// <returns></returns>
-        protected async Task AddAuthActionAsync<TController>(Func<TController, List<string>> actionConfigure)
-        {
-            var controllerAllActionDict = ControllerActionDescriptorHelper.GetControllerAuthActionInfos<TController>()?.ToDictionary(c => c.FullName, c => c);
-            if (controllerAllActionDict.IsNullOrEmpty())
-            {
-                ReportMessage($"{typeof(TController).FullName}未解析出任何Action");
-                return;
-            }
-            var actions = actionConfigure?.Invoke(default);
-            if (!actions.IsNullOrEmpty())
-            {
-                var authActionRepository = SixnetApp.GetInstance<ISixnetRepository<AuthAction>>();
-                var actionFullCodes = actions.Select(c => $"{typeof(TController).FullName}.{c}");
-                var currentActionFullCodes = (await authActionRepository.GetListAsync(c => actionFullCodes.Contains(c.FullCode)))
-                    .Select(c => c.FullCode);
-                var newActionFullCodes = actionFullCodes.Except(currentActionFullCodes).Distinct().ToList();
-                if (!newActionFullCodes.IsNullOrEmpty())
-                {
-                    var newAuthActions = newActionFullCodes.Select(c =>
-                    {
-                        controllerAllActionDict.TryGetValue(c, out var actionInfo);
-                        SixnetThrower.ThrowAppExceptionIf(actionInfo == null, $"未解析出{c}的信息");
-
-                        var newAction = new AuthAction()
-                        {
-                            FullCode = c,
-                            Namespace = actionInfo.Namespace,
-                            Controller = actionInfo.ControllerName,
-                            Action = actionInfo.ActionName,
-                            ControllerComment = actionInfo.ControllerSummary,
-                            ActionComment = actionInfo.ActionSummary,
-                            Route = actionInfo.Route,
-                            Method = ""
-                        };
-
-                        return newAction;
-                    });
-
-                    await authActionRepository.AddAsync(newAuthActions).ConfigureAwait(false);
-                }
-            }
         }
 
         /// <summary>
