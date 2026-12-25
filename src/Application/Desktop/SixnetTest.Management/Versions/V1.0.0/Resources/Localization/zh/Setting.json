@@ -1,0 +1,8 @@
+{
+  // ********** 数据库 ********** //
+  /// 配置项
+  "setting_item_yun_xu_deng_lu_shi_bai_ci_shu": "允许登录失败次数",
+  "setting_item_yun_xu_deng_lu_shi_bai_ci_shu_msg": "达到次数后账号会被锁定，默认3次，最大10次，设置0代表不限制",
+  "setting_item_deng_lu_guo_qi_shi_jian": "登录过期时间(分钟)",
+  "setting_item_deng_lu_guo_qi_shi_jian_msg": "默认120分钟，最少1分钟，最大1000分钟"
+}

@@ -1,0 +1,54 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Sixnet.Database.SQLite" Version="3.0.0" />
+		<PackageReference Include="Sixnet.Database.SqlServer" Version="3.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\..\Modules\SixnetTest.Module\SixnetTest.Module.csproj" />
+	  <ProjectReference Include="..\..\Api\SixnetTest.Api\SixnetTest.Api.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Resources\zh-Hans\License.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="Versions\V1.0.0\Resources\Localization\zh\Common.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Versions\V1.0.0\Resources\l3_region.txt">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="Versions\V1.0.0\Resources\l4_region.txt">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="Versions\V1.0.0\Resources\Localization\zh\Menu.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Versions\V1.0.0\Resources\Localization\zh\Permission.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Versions\V1.0.0\Resources\Localization\zh\Role.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Versions\V1.0.0\Resources\Localization\zh\Setting.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Versions\V1.0.0\Resources\Localization\zh\Tenant.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Versions\V1.0.0\Resources\Localization\zh\User.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+</Project>

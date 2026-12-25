@@ -1,0 +1,14 @@
+{
+  // ********** 枚举 ********** //
+  /// 中心状态
+  "tenant_status_running": "运行中",
+  "tenant_status_locked": "已锁定",
+  "tenant_status_closed": "已关闭",
+  /// 中心分类
+  "tenant_category_central": "区域化消毒中心",
+  "tenant_category_hospital_central": "医院区域化",
+  "tenant_category_hospital": "医院",
+
+  // ********** 消息 ********** //
+  "tenant_entity": "中心"
+}

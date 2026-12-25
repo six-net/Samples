@@ -1,0 +1,89 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.7.11903.348 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{21B9CD8C-4127-4DB0-AE61-386BF57CB2CF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Modules", "Modules", "{248DFD2E-CCD3-4CAF-9A64-1EE5B87856E4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{6E5527A8-BB88-47D0-A362-84ECAE5E1DD9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Api", "Api", "{5898EEBE-CD54-41A7-8679-54FA81C0BB5C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SixnetTest", "Infrastructure\SixnetTest\SixnetTest.csproj", "{8044340B-F7C3-48E1-8465-9B1FCFED9517}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SixnetTest.Module", "Modules\SixnetTest.Module\SixnetTest.Module.csproj", "{26419EAE-51EE-4E0F-9810-9D297707471A}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SixnetTest.Module.Domain", "Modules\SixnetTest.Module.Domain\SixnetTest.Module.Domain.csproj", "{892EA878-8DAF-4E0B-943D-71DC5102BE2D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SixnetTest.Module.Service", "Modules\SixnetTest.Module.Service\SixnetTest.Module.Service.csproj", "{31E32A32-8483-4CC6-B266-7E43C1F8605E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SixnetTest.Module.Business", "Modules\SixnetTest.Module.Business\SixnetTest.Module.Business.csproj", "{DC8C8BF7-6A4B-4EA1-A485-382F005FF4F9}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SixnetTest.Module.Config", "Modules\SixnetTest.Module.Config\SixnetTest.Module.Config.csproj", "{C80C1338-5687-4237-AD2F-B5739F939436}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Desktop", "Desktop", "{BAE34829-BBE1-40FD-9F33-44CC7841B044}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SixnetTest.Management", "Application\Desktop\SixnetTest.Management\SixnetTest.Management.csproj", "{7D92114B-0CBD-40ED-A94D-6DA6D05D6194}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SixnetTest.Api", "Application\Api\SixnetTest.Api\SixnetTest.Api.csproj", "{26369732-7A3A-59C6-8114-FDE24FEA34F5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8044340B-F7C3-48E1-8465-9B1FCFED9517}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8044340B-F7C3-48E1-8465-9B1FCFED9517}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8044340B-F7C3-48E1-8465-9B1FCFED9517}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8044340B-F7C3-48E1-8465-9B1FCFED9517}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26419EAE-51EE-4E0F-9810-9D297707471A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26419EAE-51EE-4E0F-9810-9D297707471A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26419EAE-51EE-4E0F-9810-9D297707471A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26419EAE-51EE-4E0F-9810-9D297707471A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{892EA878-8DAF-4E0B-943D-71DC5102BE2D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{892EA878-8DAF-4E0B-943D-71DC5102BE2D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{892EA878-8DAF-4E0B-943D-71DC5102BE2D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{892EA878-8DAF-4E0B-943D-71DC5102BE2D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{31E32A32-8483-4CC6-B266-7E43C1F8605E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31E32A32-8483-4CC6-B266-7E43C1F8605E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31E32A32-8483-4CC6-B266-7E43C1F8605E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31E32A32-8483-4CC6-B266-7E43C1F8605E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC8C8BF7-6A4B-4EA1-A485-382F005FF4F9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC8C8BF7-6A4B-4EA1-A485-382F005FF4F9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC8C8BF7-6A4B-4EA1-A485-382F005FF4F9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC8C8BF7-6A4B-4EA1-A485-382F005FF4F9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C80C1338-5687-4237-AD2F-B5739F939436}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C80C1338-5687-4237-AD2F-B5739F939436}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C80C1338-5687-4237-AD2F-B5739F939436}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C80C1338-5687-4237-AD2F-B5739F939436}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D92114B-0CBD-40ED-A94D-6DA6D05D6194}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D92114B-0CBD-40ED-A94D-6DA6D05D6194}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D92114B-0CBD-40ED-A94D-6DA6D05D6194}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D92114B-0CBD-40ED-A94D-6DA6D05D6194}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26369732-7A3A-59C6-8114-FDE24FEA34F5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26369732-7A3A-59C6-8114-FDE24FEA34F5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26369732-7A3A-59C6-8114-FDE24FEA34F5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26369732-7A3A-59C6-8114-FDE24FEA34F5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5898EEBE-CD54-41A7-8679-54FA81C0BB5C} = {21B9CD8C-4127-4DB0-AE61-386BF57CB2CF}
+		{8044340B-F7C3-48E1-8465-9B1FCFED9517} = {6E5527A8-BB88-47D0-A362-84ECAE5E1DD9}
+		{26419EAE-51EE-4E0F-9810-9D297707471A} = {248DFD2E-CCD3-4CAF-9A64-1EE5B87856E4}
+		{892EA878-8DAF-4E0B-943D-71DC5102BE2D} = {248DFD2E-CCD3-4CAF-9A64-1EE5B87856E4}
+		{31E32A32-8483-4CC6-B266-7E43C1F8605E} = {248DFD2E-CCD3-4CAF-9A64-1EE5B87856E4}
+		{DC8C8BF7-6A4B-4EA1-A485-382F005FF4F9} = {248DFD2E-CCD3-4CAF-9A64-1EE5B87856E4}
+		{C80C1338-5687-4237-AD2F-B5739F939436} = {248DFD2E-CCD3-4CAF-9A64-1EE5B87856E4}
+		{BAE34829-BBE1-40FD-9F33-44CC7841B044} = {21B9CD8C-4127-4DB0-AE61-386BF57CB2CF}
+		{7D92114B-0CBD-40ED-A94D-6DA6D05D6194} = {BAE34829-BBE1-40FD-9F33-44CC7841B044}
+		{26369732-7A3A-59C6-8114-FDE24FEA34F5} = {5898EEBE-CD54-41A7-8679-54FA81C0BB5C}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DB706237-9324-4B8F-AAA0-A92D66AC39F5}
+	EndGlobalSection
+EndGlobal

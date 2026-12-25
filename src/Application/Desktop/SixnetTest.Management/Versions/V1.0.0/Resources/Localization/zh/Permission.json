@@ -1,0 +1,37 @@
+{
+  // ********** 枚举 ********** //
+  "permission_status_enable": "启用",
+  "permission_status_disable": "禁用",
+
+  // ********** 消息 ********** //
+  "permission_group_entity": "权限分组",
+  "permission_entity": "权限",
+
+  // ********** 数据库 ********** //
+  /// 权限组
+  "permission_group_role": "角色管理",
+  "permission_group_user": "用户管理",
+
+  /// 权限
+  "permission_user_view_list": "查看用户列表",
+  "permission_user_add": "新增用户",
+  "permission_user_delete": "删除用户",
+  "permission_user_edit": "编辑用户",
+  "permission_user_view_detail": "查看用户详情",
+  "permission_user_change_pwd": "修改用户密码",
+  "permission_user_change_self_pwd": "修改自己的密码",
+  "permission_user_user_role_view_list": "查看用户分配的角色",
+  "permission_user_user_role_add": "分配角色给用户",
+  "permission_user_user_role_remove": "移除用户分配的角色",
+  "permission_role_view_list": "查看角色列表",
+  "permission_role_add": "新增角色",
+  "permission_role_edit": "编辑角色",
+  "permission_role_delete": "删除角色",
+  "permission_role_view_detail": "查看角色详情",
+  "permission_role_role_user_view_list": "查看角色分配的用户",
+  "permission_role_role_user_add": "分配用户给角色",
+  "permission_role_role_user_remove": "移除角色分配的用户",
+  "permission_role_role_permission_view_list": "查看角色分配的权限",
+  "permission_role_role_permission_add": "分配权限给角色",
+  "permission_role_role_permission_remove": "移除角色分配的权限"
+}

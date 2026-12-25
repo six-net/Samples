@@ -1,0 +1,19 @@
+{
+  // ********** 枚举 ********** //
+  /// 用户状态
+  "user_status_running": "使用中",
+  "user_status_locked": "已锁定",
+  "user_status_invalid": "已作废",
+  /// 用户类型
+  "user_type_management": "管理账号",
+  "user_type_customer": "客户账户",
+
+  // ********** 消息 ********** //
+  "user_name_or_password_incorrect": "用户名或密码错误",
+  "user_has_locked": "用户已锁定",
+  "user_has_invalid": "用户已作废",
+  "user_name_is_empty": "用户名为空",
+  "user_password_is_empty": "密码为空",
+  "user_not_allowed_use_terminal": "用户不允许使用该系统",
+  "super_user_cannot_be_locked": "管理员不允许被锁定"
+}

@@ -1,0 +1,7 @@
+{
+  "sixnet_license_type_trial": "试用版",
+  "sixnet_license_type_official": "正式版",
+
+  "sixnet_license_validation_method_loose": "提示",
+  "sixnet_license_validation_method_strict": "拦截"
+}

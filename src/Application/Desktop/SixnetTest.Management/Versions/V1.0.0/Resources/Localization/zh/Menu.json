@@ -1,0 +1,33 @@
+{
+  // ********** 枚举 ********** //
+  /// 菜单状态
+  "menu_status_enable": "启用",
+  "menu_status_disable": "停用",
+
+  /// 菜单特性
+  "menu_feature_hidden": "隐藏",
+  "menu_feature_breadcrumb_hidden": "隐藏面包屑",
+  "menu_feature_show_dot": "显示小红点",
+  "menu_feature_dynamic_new_tab": "动态传参打开新标签页",
+  "menu_feature_custom_svg": "自定义SVG图标",
+  "menu_feature_no_closable_tab": "不允许关闭标签页",
+  "menu_feature_no_column": "隐藏侧边栏",
+  "menu_feature_no_keep_alive": "不缓存页面",
+  "menu_feature_tab_hidden": "不显示标签页",
+  "menu_feature_new_window": "打开新窗口",
+  "menu_feature_level_hidden": "隐藏一级",
+  "menu_feature_not_auth": "无需授权",
+
+  // ********** 数据库 ********** //
+  "menu_index": "首页",
+  "menu_system": "系统",
+  "menu_permission_auth": "账号/授权",
+  "menu_role_list": "角色管理",
+  "menu_role_detail": "角色详情",
+  "menu_role_add": "新增角色",
+  "menu_user_list": "用户管理",
+  "menu_user_detail": "用户详情",
+  "menu_user_add": "新增用户",
+  "menu_system_setting": "基础设置",
+  "menu_system_info_detail": "系统信息"
+}

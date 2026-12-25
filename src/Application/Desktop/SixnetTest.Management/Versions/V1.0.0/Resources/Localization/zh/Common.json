@@ -1,0 +1,70 @@
+{
+  // ********** 枚举 ********** //
+  /// 性别
+  "gender_man": "男",
+  "gender_woman": "女",
+
+  /// 客户端
+  "app_terminal_console": "管理端",
+  "app_terminal_customer": "科室端",
+  "app_terminal_production": "工作站",
+  "app_terminal_pda": "移动工作站",
+
+  /// 访问级别
+  "data_access_level_public": "公共",
+  "data_access_level_user_group": "用户组",
+
+  // ********** 消息 ********** //
+  "save_data_failed": "保存{0}失败",
+  "save_data_success": "保存{0}成功",
+  "add_data_failed": "添加{0}失败",
+  "add_data_success": "添加{0}成功",
+  "update_data_failed": "修改{0}失败",
+  "update_data_success": "修改{0}成功",
+  "unspecified_data": "未指定{0}",
+  "delete_data_failed": "删除{0}失败",
+  "delete_data_success": "删除{0}成功",
+  "required_value": "{0}不能为空",
+  "string_length_value": "请指定{1}-{2}个字符的{0}",
+  "string_max_length_value": "{0}不能超过{1}个字符",
+  "string_min_length_value": "{0}不能少于{1}个字符",
+  "wrong_value": "请指定正确的{0}",
+  "compare_value": "{0}应{1}{2}",
+  "range_value": "{0}应在{1}~{2}之间",
+  "integer_value": "{0}应是整数",
+  "positive_integer_value": "{0}应是正整数",
+  "positive_integer_or_zero_value": "{0}应是正整数或0",
+  "negative_integer_value": "{0}应是负整数",
+  "negative_integer_or_zero_value": "{0}应是负整数或0",
+  "fraction_value": "{0}应是小数",
+  "positive_fraction_value": "{0}应是正小数",
+  "positive_fraction_or_zero_value": "{0}应是正小数或0",
+  "negative_fraction_value": "{0}应是负小数",
+  "negative_fraction_or_zero_value": "{0}应是负小数或0",
+  "number_value": "{0}应是数字",
+  "chinese_value": "{0}应是中文字符",
+  "letter_value": "{0}应是字母",
+  "upper_letter_value": "{0}应是大写字母",
+  "lower_letter_value": "{0}应是小写字母",
+
+  // ********** 常用字段 ********** //
+  "url": "URL地址",
+  "email": "邮箱",
+  "phone": "电话",
+  "credit_card": "信用卡号",
+  "color": "颜色值",
+  "post_code": "邮编",
+  "mobile": "手机号码",
+  "ip": "IP地址",
+  "status": "状态",
+  "type": "类型",
+  "name": "名称",
+  "person_name": "姓名",
+  "account_name": "登录名",
+  "password": "密码",
+  "gender": "性别",
+
+  // ********** 实体类 ********** //
+  "address_entity": "地址",
+  "auth_action_entity": "授权操作"
+}

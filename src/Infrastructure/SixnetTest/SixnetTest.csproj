@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>disable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Dtos\**" />
+		<EmbeddedResource Remove="Dtos\**" />
+		<None Remove="Dtos\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Sixnet.Database.SqlServer" Version="3.0.0" />
+		<PackageReference Include="Sixnet.Web" Version="3.0.0" />
+	</ItemGroup>
+
+</Project>
