@@ -1,9 +1,6 @@
-using NSwag.Generation.Processors;
-using NSwag.Generation.Processors.Contexts;
 using Serilog;
 using Sixnet;
 using Sixnet.Database.SqlServer;
-using Sixnet.DependencyInjection;
 using Sixnet.Development.Data;
 using Sixnet.Diagnostics;
 using Sixnet.Localization;
