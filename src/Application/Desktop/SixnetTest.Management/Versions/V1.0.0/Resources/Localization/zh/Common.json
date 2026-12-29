@@ -6,9 +6,6 @@
 
   /// 客户端
   "app_terminal_console": "管理端",
-  "app_terminal_customer": "科室端",
-  "app_terminal_production": "工作站",
-  "app_terminal_pda": "移动工作站",
 
   /// 访问级别
   "data_access_level_public": "公共",
